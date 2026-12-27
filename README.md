@@ -55,6 +55,19 @@ flowchart TD
 
 ## 🛠️ Installation & Setup
 
+### Linux (one command)
+
+`setup.sh` creates `.venv`, installs dependencies, and retrains `model.pkl` for your installed `scikit-learn` version. `start.sh` launches the app from `.venv` (and runs `setup.sh` automatically if `.venv` does not exist yet).
+
+```sh
+git clone https://github.com/Navaneeth-hacker/NASA.git
+cd NASA
+./setup.sh
+./start.sh
+```
+
+### Manual setup
+
 1. **Clone and Navigate to Workspace:**
    ```sh
    git clone https://github.com/Navaneeth-hacker/NASA.git
