@@ -57,17 +57,25 @@ flowchart TD
 
 1. **Clone and Navigate to Workspace:**
    ```sh
-   cd C:/Users/Navan/Downloads/NASA
+   git clone https://github.com/Navaneeth-hacker/NASA.git
+   cd NASA
    ```
 
-2. **Install Required Packages:**
+2. **Create a Virtual Environment and Install Required Packages:**
    ```sh
-   python -m pip install pandas plotly streamlit joblib scikit-learn requests pyarrow
+   python3 -m venv .venv
+   source .venv/bin/activate   # Windows: .venv\Scripts\activate
+   python3 -m pip install pandas plotly streamlit joblib scikit-learn requests pyarrow
    ```
 
-3. **Launch the Application:**
+3. **Retrain the Model for Your Installed `scikit-learn` Version:**
    ```sh
-   python -m streamlit run app.py
+   python3 model.py
+   ```
+
+4. **Launch the Application:**
+   ```sh
+   python3 -m streamlit run app.py
    ```
 
 ---
@@ -78,14 +86,14 @@ The project includes an automated test suite across unit, integration, and UI la
 
 ```sh
 # Run the entire test suite
-python -m unittest discover tests
+python3 -m unittest discover tests
 
 # Or run individual test modules:
-python -m unittest tests/test_registry.py
-python -m unittest tests/test_validation.py
-python -m unittest tests/test_combiner.py
-python -m unittest tests/test_adapters.py
-python -m unittest tests/test_app_integration.py
+python3 -m unittest tests/test_registry.py
+python3 -m unittest tests/test_validation.py
+python3 -m unittest tests/test_combiner.py
+python3 -m unittest tests/test_adapters.py
+python3 -m unittest tests/test_app_integration.py
 ```
 
 ---
@@ -96,8 +104,8 @@ To retrain the Random Forest classifier on any dataset:
 
 ```sh
 # Retrain on default baseline
-python model.py
+python3 model.py
 
 # Or retrain on any custom CSV
-python model.py path/to/dataset.csv
+python3 model.py path/to/dataset.csv
 ```

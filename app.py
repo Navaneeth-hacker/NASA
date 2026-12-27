@@ -308,9 +308,9 @@ with tab_dash:
                         if not (override_rh and override_rh in df_active.columns):
                             st.caption("ℹ️ *Relative humidity column not found; neutral estimate (70%) was used for inference.*")
                 else:
-                    st.warning("Model file 'model.pkl' not found. Run 'python model.py' to train the model.")
+                    st.warning("Model file 'model.pkl' not found. Run 'python3 model.py' to train the model.")
             except Exception as e:
-                st.error(f"Prediction failed on this dataset: {e}")
+                st.error(f"Prediction failed on this dataset: {e}. Try running 'python3 model.py' to retrain for your installed scikit-learn version.")
         else:
             st.info("ℹ️ Rain prediction requires Temperature and Rainfall measurements.")
 

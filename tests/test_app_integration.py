@@ -16,7 +16,7 @@ class TestAppIntegration(unittest.TestCase):
     def setUpClass(cls):
         # Ensure registry is initialized and seeded
         cls.registry = get_registry(base_dir="data")
-        cls.app_path = str(Path(r"C:\Users\Navan\Downloads\NASA\app.py").resolve())
+        cls.app_path = str((Path(__file__).resolve().parent.parent / "app.py").resolve())
 
     def test_app_initial_render_and_metrics(self):
         at = AppTest.from_file(self.app_path)
